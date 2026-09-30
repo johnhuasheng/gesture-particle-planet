@@ -27,6 +27,12 @@ const FX = {
   waveVel: 1.3,     // 👋 挥手：张开手掌水平速度超过此值（画面宽度/秒）
   fistsHold: 0.25,  // ✊✊ 双手握拳保持多久开始放烟花（秒）
 };
+// 竖屏（手机）时把初始距离拉远一些，让整个星环都在画面里
+{
+  const aspect = window.innerWidth / window.innerHeight;
+  const fit = 31 / (Math.tan(THREE.MathUtils.degToRad(27.5)) * Math.min(aspect, 1.3));
+  CAM.start = THREE.MathUtils.clamp(Math.max(CAM.start, fit * 0.9), CAM.start, 125);
+}
 const POINTER_REACH = 1.35;   // 指尖在画面中心区域即可覆盖整个屏幕
 const SLOW_MO = 0.12;         // 👌 时间减速倍率
 const VIEW_DIR = new THREE.Vector3(0, 0.16, 1).normalize();
@@ -600,6 +606,7 @@ world.renderer.setAnimationLoop((time) => {
 });
 
 statusEl.textContent = '点击按钮开启摄像头';
+if (window.innerWidth < 700) hud.classList.add('collapsed'); // 小屏默认收起说明面板
 
 // 调试用：在浏览器控制台里可以访问
 window.__planet = { world, cam, fx, rotateView, resetView };
