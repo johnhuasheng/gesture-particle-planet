@@ -1,0 +1,10 @@
+（可选）本地手势模型
+
+默认情况下，网页会从 Google 的服务器下载手势模型。
+如果你或你的用户所在的网络访问不了 Google（例如中国大陆），
+可以把模型文件放到这个文件夹里，网页会自动优先使用本地模型：
+
+1. 用浏览器打开下面的地址，下载 hand_landmarker.task（约 7.5 MB）
+   https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+2. 把下载好的 hand_landmarker.task 放进这个 models 文件夹
+3. 连同这个文件夹一起上传到 GitHub 即可

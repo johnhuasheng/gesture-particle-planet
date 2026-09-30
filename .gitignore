@@ -1,0 +1,7 @@
+# Cowork 应用生成的文件夹，不需要上传
+Claude outputs/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

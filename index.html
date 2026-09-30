@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手势粒子星球</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 用 importmap 以常规 ES Module 方式引入 three.js 与 MediaPipe（CDN） -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+        "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.0.1/vision_bundle.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- 引力漩涡光标 -->
+  <div id="cursor"></div>
+
+  <!-- 特效提示 -->
+  <div id="toast"></div>
+
+  <!-- 摄像头预览 + 手部骨架 -->
+  <div id="cam-panel" class="panel">
+    <video id="video" playsinline muted></video>
+    <canvas id="overlay"></canvas>
+    <div id="gesture-badge">— 未检测到手</div>
+  </div>
+
+  <!-- 状态与手势说明 -->
+  <div id="hud" class="panel">
+    <div class="hud-head">
+      <div class="title">手势粒子星球</div>
+      <button id="hud-toggle" title="收起 / 展开（H）">▾</button>
+    </div>
+    <div id="status">正在初始化…</div>
+    <div class="meter">
+      <span>距离</span>
+      <div class="bar"><div id="dist-fill"></div></div>
+      <span id="dist-text">--</span>
+    </div>
+
+    <div class="hud-body">
+      <div class="section">镜头</div>
+      <ul class="gestures">
+        <li><i>🔄</i><b>转动手掌</b><span>手怎么转，星球就怎么转</span></li>
+        <li class="sub"><span>左右扭 = 顺/逆时针 · 前后倾 = 前后翻 · 左右摆 = 左右转</span></li>
+        <li><i>🤏</i><b>捏合拖动</b><span>像拨地球仪，甩一下会继续转</span></li>
+        <li><i>✊</i><b>握拳并拉远</b><span>镜头飞离，先慢后快</span></li>
+        <li><i>🖐</i><b>张开并靠近</b><span>镜头靠近，先快后慢</span></li>
+      </ul>
+      <div class="section">单手特效</div>
+      <div class="fx-grid">
+        <div><i>☝️</i><b>指向</b><span>引力漩涡</span></div>
+        <div><i>✌️</i><b>比耶</b><span>超新星</span></div>
+        <div><i>👍</i><b>点赞</b><span>换配色</span></div>
+        <div><i>🤘</i><b>摇滚</b><span>流星雨</span></div>
+        <div><i>👌</i><b>OK</b><span>慢动作</span></div>
+        <div><i>🤙</i><b>六</b><span>黑洞吞噬</span></div>
+        <div><i>🌙</i><b>三指</b><span>召唤卫星</span></div>
+        <div><i>👊</i><b>出拳</b><span>陨石撞击</span></div>
+        <div><i>👋</i><b>挥手</b><span>星环涟漪</span></div>
+      </div>
+      <div class="section">双手</div>
+      <div class="fx-grid">
+        <div><i>🙌</i><b>拉开合拢</b><span>缩放星环</span></div>
+        <div><i>✊✊</i><b>双手握拳</b><span>烟花</span></div>
+      </div>
+      <div class="keys">
+        键盘：<kbd>1</kbd>超新星 <kbd>2</kbd>配色 <kbd>3</kbd>流星雨 <kbd>4</kbd>黑洞(按住)<br />
+        <kbd>5</kbd>卫星 <kbd>6</kbd>陨石 <kbd>7</kbd>涟漪 <kbd>8</kbd>烟花 <kbd>空格</kbd>慢动作(按住)<br />
+        鼠标：左键拖动 任意方向旋转 · 右键拖动 顺/逆时针 · 滚轮缩放 · <kbd>Shift</kbd>+移动 漩涡<br />
+        <kbd>R</kbd> 视角复位 · <kbd>H</kbd> 收起面板 · <kbd>F</kbd> 全屏
+      </div>
+    </div>
+  </div>
+
+  <div id="start-overlay">
+    <div class="start-card">
+      <h1>手势粒子星球</h1>
+      <p class="sub">用手势操控一颗由粒子构成的星球</p>
+      <button id="start-btn">开启摄像头 · 进入星球</button>
+      <button id="skip-btn" class="ghost">先不用摄像头</button>
+      <p id="file-warning" hidden>
+        检测到直接双击打开了 index.html，浏览器会拦截脚本。<br />
+        请关闭本页，双击文件夹里的 <b>启动星球.bat</b> 打开。
+      </p>
+    </div>
+  </div>
+
+  <!-- 普通脚本：file:// 打开时给出提示（模块脚本在 file:// 下无法加载） -->
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('file-warning').hidden = false;
+      document.getElementById('start-btn').disabled = true;
+      document.getElementById('skip-btn').disabled = true;
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
