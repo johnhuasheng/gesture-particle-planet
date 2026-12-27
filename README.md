@@ -1,3 +1,18 @@
+# 手势粒子星球
+
+用摄像头识别手势，旋转和缩放三维粒子星球，触发超新星、黑洞和流星雨等效果。
+
+[打开在线演示](https://johnhuasheng.github.io/gesture-particle-planet/) · [手机与电脑浏览](https://johnhuasheng.github.io/project-gallery/gesture-particle-planet/) · [作品目录](https://johnhuasheng.github.io/project-gallery/)
+
+## 从这里开始
+
+- [效果截图](https://github.com/johnhuasheng/gesture-particle-planet/tree/main/screenshots)
+- [交互代码](https://github.com/johnhuasheng/gesture-particle-planet/tree/main/js)
+
+---
+
+## 原项目文档
+
 <div align="center">
 
 # 手势粒子星球 ✋🪐
